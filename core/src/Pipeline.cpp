@@ -9,8 +9,10 @@ void Pipeline::add(std::unique_ptr<IFilter> filter) {
 cv::Mat Pipeline::process(const cv::Mat& input) const {
     cv::Mat current = input.clone();  
     
-    for (const auto& f : filters_) {
-        if (f->enabled()) {
+    for (const auto& f : filters_) 
+    {
+        if (f->enabled()) 
+        {
             current = f->apply(current);
         }
     }

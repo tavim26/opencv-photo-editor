@@ -3,6 +3,7 @@ add_library(pf_core
     src/BrightnessFilter.cpp
     src/CannyFilter.cpp
     src/Pipeline.cpp
+    src/GrayscaleFilter.cpp
 )
 
 target_include_directories(pf_core

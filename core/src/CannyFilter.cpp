@@ -7,9 +7,13 @@ CannyFilter::CannyFilter(double low, double high) : low_(low), high_(high) {}
 
 cv::Mat CannyFilter::apply(const cv::Mat& input) const {
     cv::Mat gray, edges, output;
-    if (input.channels() == 3) {
+
+    if (input.channels() == 3) 
+    {
         cv::cvtColor(input, gray, cv::COLOR_BGR2GRAY);
-    } else {
+    } 
+    else 
+    {
         gray = input;
     }
     cv::Canny(gray, edges, low_, high_);
