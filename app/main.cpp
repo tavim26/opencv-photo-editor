@@ -1,14 +1,46 @@
 #include "photonflow/BlurFilter.hpp"
 #include "photonflow/BrightnessFilter.hpp"
 #include "photonflow/CannyFilter.hpp"
+#include "photonflow/GrayscaleFilter.hpp"
 #include "photonflow/Pipeline.hpp"
-#include <photonflow/GrayscaleFilter.hpp>
 
 #include <opencv2/imgcodecs.hpp>
+
 #include <iostream>
+#include <memory>
+
+namespace {
+
+// Prints every filter and its parameters, the same way a GUI would read them.
+void printPipeline(const photonflow::Pipeline& pipeline) {
+
+    for (std::size_t position = 0; position < pipeline.size(); ++position) 
+    {
+        const photonflow::FilterId id = pipeline.idAt(position);
+        const photonflow::IFilter* filter = pipeline.get(id);
+
+        std::cout << "[" << position << "] id=" << id << "  " << filter->name();
+
+        if (!filter->enabled()) 
+        {
+            std::cout << "  (disabled)";
+        }
+        std::cout << "\n";
+
+        for (const photonflow::FilterParameter& parameter : filter->parameters()) 
+        {
+            std::cout << "      " << parameter.label << " = " << parameter.value
+                      << "  (range " << parameter.minValue << " .. "
+                      << parameter.maxValue << ")\n";
+        }
+    }
+}
+
+}  // namespace
 
 
 int main(int argc, char** argv) {
+
     if (argc < 3) 
     {
         std::cerr << "Usage: " << argv[0] << " <input> <output>\n";
@@ -16,6 +48,7 @@ int main(int argc, char** argv) {
     }
 
     cv::Mat image = cv::imread(argv[1], cv::IMREAD_COLOR);
+
     if (image.empty()) 
     {
         std::cerr << "Could not read image: " << argv[1] << "\n";
@@ -25,8 +58,25 @@ int main(int argc, char** argv) {
     photonflow::Pipeline pipeline;
     pipeline.add(std::make_unique<photonflow::GrayscaleFilter>());
     pipeline.add(std::make_unique<photonflow::BrightnessFilter>(20.0, 1.2));
-    pipeline.add(std::make_unique<photonflow::BlurFilter>(1.5));
-    pipeline.add(std::make_unique<photonflow::CannyFilter>(60.0, 160.0));
+
+    const photonflow::FilterId blurId = pipeline.add(std::make_unique<photonflow::BlurFilter>(0.1));
+    const photonflow::FilterId cannyId = pipeline.add(std::make_unique<photonflow::CannyFilter>(60.0, 160.0));
+
+    // Change a parameter after the filter was added, using only its id and key.
+    photonflow::IFilter* blur = pipeline.get(blurId);
+    if (blur != nullptr) 
+    {
+        blur->setParameter("sigma", 0.3);
+    }
+
+    // Try it: uncomment the next lines to switch the edge detector off.
+    // photonflow::IFilter* canny = pipeline.get(cannyId);
+    // if (canny != nullptr) {
+    //     canny->setEnabled(false);
+    // }
+    (void)cannyId;  
+
+    printPipeline(pipeline);
 
     cv::Mat result = pipeline.process(image);
 

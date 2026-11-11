@@ -1,9 +1,12 @@
 add_library(pf_core
+    src/IFilter.cpp
     src/BlurFilter.cpp
     src/BrightnessFilter.cpp
     src/CannyFilter.cpp
     src/Pipeline.cpp
     src/GrayscaleFilter.cpp
+    include/photonflow/FIlterParameter.hpp
+    src/IFilter.cpp
 )
 
 target_include_directories(pf_core

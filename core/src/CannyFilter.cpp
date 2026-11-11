@@ -1,22 +1,47 @@
 #include "photonflow/CannyFilter.hpp"
+
+#include <algorithm>
 #include <opencv2/imgproc.hpp>
 
 namespace photonflow {
 
-CannyFilter::CannyFilter(double low, double high) : low_(low), high_(high) {}
+namespace {
+
+constexpr const char* kLowKey = "low";
+constexpr const char* kHighKey = "high";
+
+}  // namespace
+
+CannyFilter::CannyFilter(double lowThreshold, double highThreshold) {
+    addParameter(FilterParameter(kLowKey, "Low threshold",
+                                 lowThreshold, 0.0, 500.0, 50.0));
+    addParameter(FilterParameter(kHighKey, "High threshold",
+                                 highThreshold, 0.0, 500.0, 150.0));
+}
 
 cv::Mat CannyFilter::apply(const cv::Mat& input) const {
-    cv::Mat gray, edges, output;
+  
+    const double first = parameterValue(kLowKey);
+    const double second = parameterValue(kHighKey);
+    const double low = std::min(first, second);
+    const double high = std::max(first, second);
 
+    cv::Mat gray;
     if (input.channels() == 3) 
     {
         cv::cvtColor(input, gray, cv::COLOR_BGR2GRAY);
+
     } 
     else 
     {
-        gray = input;
+        gray = input;  
     }
-    cv::Canny(gray, edges, low_, high_);
+
+    cv::Mat edges;
+    cv::Canny(gray, edges, low, high);
+
+    // Back to 3 channels so the output can be chained with other filters.
+    cv::Mat output;
     cv::cvtColor(edges, output, cv::COLOR_GRAY2BGR);
     return output;
 }
