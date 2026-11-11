@@ -26,7 +26,7 @@ struct FilterParameter {
           minValue(minArg),
           maxValue(maxArg),
           defaultValue(defaultArg) {
-        // The range is already stored, so the initial value can be clamped.
+            
         setValue(initialValue);
     }
 

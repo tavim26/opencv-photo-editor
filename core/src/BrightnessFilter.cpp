@@ -21,8 +21,7 @@ cv::Mat BrightnessFilter::apply(const cv::Mat& input) const {
     const double contrast = parameterValue(kContrastKey);
 
     cv::Mat output;
-    // output = saturate(input * contrast + offset)
-    // The target type -1 means "same type as the input".
+    
     input.convertTo(output, -1, contrast, offset);
     return output;
 }

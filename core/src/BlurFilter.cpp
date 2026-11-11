@@ -13,7 +13,7 @@ constexpr double kMinSigmaPixels = 0.1;
 }  // namespace
 
 BlurFilter::BlurFilter(double sigmaPercent) {
-    // Order: key, label, initial value, min, max, default.
+
     addParameter(FilterParameter(kSigmaKey, "Sigma (% of width)", sigmaPercent, 0.0, 2.0, 0.15));
 }
 
@@ -27,11 +27,10 @@ cv::Mat BlurFilter::apply(const cv::Mat& input) const {
 
     if (sigmaPixels < kMinSigmaPixels) 
     {
-        return input.clone();  // nothing to blur
+        return input.clone();  
     }
 
     cv::Mat output;
-    // Size(0, 0): OpenCV computes the kernel size from sigma.
     cv::GaussianBlur(input, output, cv::Size(0, 0), sigmaPixels);
     return output;
 }

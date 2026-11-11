@@ -69,11 +69,7 @@ int main(int argc, char** argv) {
         blur->setParameter("sigma", 0.3);
     }
 
-    // Try it: uncomment the next lines to switch the edge detector off.
-    // photonflow::IFilter* canny = pipeline.get(cannyId);
-    // if (canny != nullptr) {
-    //     canny->setEnabled(false);
-    // }
+    
     (void)cannyId;  
 
     printPipeline(pipeline);

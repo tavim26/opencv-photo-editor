@@ -39,8 +39,6 @@ cv::Mat CannyFilter::apply(const cv::Mat& input) const {
 
     cv::Mat edges;
     cv::Canny(gray, edges, low, high);
-
-    // Back to 3 channels so the output can be chained with other filters.
     cv::Mat output;
     cv::cvtColor(edges, output, cv::COLOR_GRAY2BGR);
     return output;

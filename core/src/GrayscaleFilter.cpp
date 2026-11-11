@@ -5,9 +5,9 @@
 namespace photonflow {
 
 cv::Mat GrayscaleFilter::apply(const cv::Mat& input) const {
-    // Already single channel: return an independent copy so the caller
-    // never shares a pixel buffer with the input.
-    if (input.channels() == 1) {
+    
+    if (input.channels() == 1) 
+    {
         return input.clone();
     }
 
