@@ -14,6 +14,8 @@ public:
     virtual cv::Mat apply(const cv::Mat& input) const = 0;
     virtual std::string name() const = 0;
 
+    virtual std::string typeId() const = 0;
+
     bool enabled() const { return enabled_; }
     void setEnabled(bool enabled) { enabled_ = enabled; }
 

@@ -11,6 +11,9 @@ public:
 
     cv::Mat apply(const cv::Mat& input) const override;
     std::string name() const override { return "Brightness/Contrast"; }
+
+    std::string typeId() const override { return "brightness"; }
+
 };
 
 }  // namespace photonflow

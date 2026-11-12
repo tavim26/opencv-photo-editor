@@ -10,6 +10,9 @@ public:
 
     cv::Mat apply(const cv::Mat& input) const override;
     std::string name() const override { return "Gaussian Blur"; }
+
+    std::string typeId() const override { return "blur"; }
+
 };
 
 }  // namespace photonflow

@@ -19,26 +19,31 @@ CannyFilter::CannyFilter(double lowThreshold, double highThreshold) {
                                  highThreshold, 0.0, 500.0, 150.0));
 }
 
-cv::Mat CannyFilter::apply(const cv::Mat& input) const {
-  
+    cv::Mat CannyFilter::apply(const cv::Mat& input) const {
     const double first = parameterValue(kLowKey);
     const double second = parameterValue(kHighKey);
     const double low = std::min(first, second);
     const double high = std::max(first, second);
 
+    // Canny needs a single-channel image, so convert to gray first.
     cv::Mat gray;
-    if (input.channels() == 3) 
+    if (input.channels() == 4)
+    {
+        cv::cvtColor(input, gray, cv::COLOR_BGRA2GRAY);
+    }
+    else if (input.channels() == 3)
     {
         cv::cvtColor(input, gray, cv::COLOR_BGR2GRAY);
-
-    } 
-    else 
+    }
+    else
     {
-        gray = input;  
+        gray = input;  // already single channel
     }
 
     cv::Mat edges;
     cv::Canny(gray, edges, low, high);
+
+    // Convert back to 3 channels so the next filter gets the same layout.
     cv::Mat output;
     cv::cvtColor(edges, output, cv::COLOR_GRAY2BGR);
     return output;

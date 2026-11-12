@@ -9,6 +9,10 @@
 #include <iostream>
 #include <memory>
 
+#include "photonflow/BoxBlurFilter.hpp"
+#include "photonflow/FilterFactory.hpp"
+#include "photonflow/InvertFilter.hpp"
+
 namespace {
 
 // Prints every filter and its parameters, the same way a GUI would read them.
@@ -59,18 +63,23 @@ int main(int argc, char** argv) {
     pipeline.add(std::make_unique<photonflow::GrayscaleFilter>());
     pipeline.add(std::make_unique<photonflow::BrightnessFilter>(20.0, 1.2));
 
-    const photonflow::FilterId blurId = pipeline.add(std::make_unique<photonflow::BlurFilter>(0.1));
-    const photonflow::FilterId cannyId = pipeline.add(std::make_unique<photonflow::CannyFilter>(60.0, 160.0));
+    const photonflow::FilterId blurId = pipeline.add(std::make_unique<photonflow::BoxBlurFilter>(1.0));
+    pipeline.add(std::make_unique<photonflow::CannyFilter>(60.0, 160.0));
+    pipeline.add(std::make_unique<photonflow::InvertFilter>());
+
+    // Create a filter from text, the way the GUI menu will do it.
+    std::unique_ptr<photonflow::IFilter> extra = photonflow::FilterFactory::create("box_blur");
+    if (extra != nullptr)
+    {
+        pipeline.add(std::move(extra));
+    }
 
     // Change a parameter after the filter was added, using only its id and key.
     photonflow::IFilter* blur = pipeline.get(blurId);
-    if (blur != nullptr) 
+    if (blur != nullptr)
     {
-        blur->setParameter("sigma", 0.3);
+        blur->setParameter("radius", 3.0);
     }
-
-    
-    (void)cannyId;  
 
     printPipeline(pipeline);
 

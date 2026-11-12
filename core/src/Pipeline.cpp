@@ -1,6 +1,7 @@
 #include "photonflow/Pipeline.hpp"
 
 #include <stdexcept>
+#include <utility>
 
 namespace photonflow {
 
@@ -120,14 +121,17 @@ std::size_t Pipeline::indexOf(FilterId id) const {
     return npos;
 }
 
-cv::Mat Pipeline::process(const cv::Mat& input) const {
 
-    cv::Mat current = input.clone();  // the original stays untouched
+    cv::Mat Pipeline::process(const cv::Mat& input) const {
 
-    for (const Entry& entry : entries_) 
+    // Shallow copy: both variables point to the same pixels for now.
+    cv::Mat current = input;
+
+    for (const Entry& entry : entries_)
     {
-        if (entry.filter->enabled()) 
+        if (entry.filter->enabled())
         {
+            // apply() returns a new image, so the input is never modified.
             current = entry.filter->apply(current);
         }
     }

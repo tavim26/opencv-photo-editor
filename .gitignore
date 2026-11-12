@@ -73,5 +73,6 @@ compile_commands.json
 .vscode/settings.json
 
 out.png
+poza.jpg
 
 build-asan/
