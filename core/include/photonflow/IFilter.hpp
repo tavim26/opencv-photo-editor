@@ -4,6 +4,7 @@
 #include <opencv2/core.hpp>
 #include <string>
 #include <vector>
+#include <memory>
 
 namespace photonflow {
 
@@ -15,6 +16,9 @@ public:
     virtual std::string name() const = 0;
 
     virtual std::string typeId() const = 0;
+
+    // Makes an independent copy of this filter.
+    virtual std::unique_ptr<IFilter> clone() const = 0;
 
     bool enabled() const { return enabled_; }
     void setEnabled(bool enabled) { enabled_ = enabled; }

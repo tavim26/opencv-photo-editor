@@ -14,6 +14,9 @@ public:
 
     std::string typeId() const override { return "brightness"; }
 
+    std::unique_ptr<IFilter> clone() const override { return std::make_unique<BrightnessFilter>(*this); }
+
+
 };
 
 }  // namespace photonflow

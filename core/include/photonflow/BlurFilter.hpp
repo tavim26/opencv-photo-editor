@@ -13,6 +13,9 @@ public:
 
     std::string typeId() const override { return "blur"; }
 
+    std::unique_ptr<IFilter> clone() const override { return std::make_unique<BlurFilter>(*this); }
+
+
 };
 
 }  // namespace photonflow

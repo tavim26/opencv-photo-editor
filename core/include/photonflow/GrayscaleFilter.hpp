@@ -10,6 +10,9 @@ public:
 
     std::string typeId() const override { return "grayscale"; }
 
+    std::unique_ptr<IFilter> clone() const override { return std::make_unique<GrayscaleFilter>(*this); }
+
+
 };
 
 }  // namespace photonflow

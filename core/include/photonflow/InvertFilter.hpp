@@ -10,6 +10,8 @@ namespace photonflow {
         std::string name() const override { return "Invert"; }
 
         std::string typeId() const override { return "invert"; }
+
+        std::unique_ptr<IFilter> clone() const override { return std::make_unique<InvertFilter>(*this); }
     };
 
 }  // namespace photonflow

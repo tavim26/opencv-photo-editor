@@ -138,4 +138,17 @@ std::size_t Pipeline::indexOf(FilterId id) const {
     return current;
 }
 
+Pipeline Pipeline::clone() const {
+
+    Pipeline copy;
+
+    for (const Entry& entry : entries_)
+    {
+        copy.insertWithId(copy.size(), entry.filter->clone(), entry.id);
+    }
+
+    copy.nextId_ = nextId_;
+    return copy;
+}
+
 }  // namespace photonflow

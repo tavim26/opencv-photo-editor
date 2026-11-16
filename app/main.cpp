@@ -1,4 +1,3 @@
-#include "photonflow/BlurFilter.hpp"
 #include "photonflow/BrightnessFilter.hpp"
 #include "photonflow/CannyFilter.hpp"
 #include "photonflow/GrayscaleFilter.hpp"

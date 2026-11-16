@@ -13,6 +13,9 @@ namespace photonflow {
 
         std::string typeId() const override { return "box_blur"; }
 
+        std::unique_ptr<IFilter> clone() const override { return std::make_unique<BoxBlurFilter>(*this); }
+
+
     };
 
 }  // namespace photonflow

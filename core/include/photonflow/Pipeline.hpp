@@ -16,6 +16,7 @@ public:
     // Returned by indexOf() when the id is not found.
     static constexpr std::size_t npos = static_cast<std::size_t>(-1);
 
+
     // ---- Modifying the list ----
 
     // Adds a filter at the end and returns its new id.
@@ -24,10 +25,10 @@ public:
     // Adds a filter at the given position and returns its new id.
     FilterId insert(std::size_t index, std::unique_ptr<IFilter> filter);
 
-    // Same as insert, but with an id chosen by the caller (used for undo/redo).
+    // Same as insert, but with an id chosen by the caller .
     void insertWithId(std::size_t index, std::unique_ptr<IFilter> filter, FilterId id);
 
-    // Removes a filter and gives it back. Returns nullptr if the id is unknown.
+    // Removes a filter and gives it back
     std::unique_ptr<IFilter> remove(FilterId id);
 
     // Moves a filter to a new position. Returns false if the id or position is invalid.
@@ -35,7 +36,11 @@ public:
 
     void clear();
 
+
+
     // ---- Reading the list ----
+
+    Pipeline clone() const;
 
     // Returns nullptr if the id is unknown. The pipeline keeps ownership.
     IFilter* get(FilterId id);
@@ -50,6 +55,7 @@ public:
     std::size_t size() const { return entries_.size(); }
     bool empty() const { return entries_.empty(); }
 
+
     // ---- Processing ----
 
     // Runs all enabled filters in order. The input image is not modified.
@@ -63,7 +69,8 @@ private:
     };
 
     std::vector<Entry> entries_;
-    FilterId nextId_ = 1;  // 0 is reserved for kInvalidFilterId
+    FilterId nextId_ = 1;
 };
+
 
 }  // namespace photonflow

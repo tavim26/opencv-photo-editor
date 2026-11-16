@@ -76,3 +76,6 @@ out.png
 poza.jpg
 
 build-asan/
+
+cmake-build-*/
+.idea/

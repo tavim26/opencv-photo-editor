@@ -12,6 +12,9 @@ namespace photonflow {
 
         std::string typeId() const override { return "canny"; }
 
+        std::unique_ptr<IFilter> clone() const override { return std::make_unique<CannyFilter>(*this); }
+
+
     };
 
 }  // namespace photonflow

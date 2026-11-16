@@ -13,6 +13,13 @@ if(PF_SANITIZE)
 endif()
 
 find_package(OpenCV REQUIRED COMPONENTS core imgproc imgcodecs)
+find_package(Qt6 REQUIRED COMPONENTS Widgets Concurrent)
 
 add_subdirectory(core)
 add_subdirectory(app)
+
+option(PF_BUILD_GUI "Build the Qt GUI" ON)
+if(PF_BUILD_GUI)
+    add_subdirectory(gui)
+endif()
+target_link_libraries(pf_gui PRIVATE pf_core Qt6::Widgets Qt6::Concurrent)

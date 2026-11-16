@@ -12,7 +12,7 @@ namespace photonflow {
     public:
         static std::unique_ptr<IFilter> create(const std::string& typeId);
 
-        // All type ids that create() understands (the GUI uses this for its menu).
+        // All type ids that create() understands.
         static std::vector<std::string> availableTypeIds();
     };
 
