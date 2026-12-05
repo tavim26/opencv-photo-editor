@@ -50,7 +50,7 @@ assets/  Sample images.
 - C++17 compiler (GCC or Clang)
 - CMake 3.16 or newer
 - OpenCV 4
-- Qt 6 (Widgets and Concurrent modules)
+- Qt 6 
 - GoogleTest is downloaded automatically by CMake (internet needed on first configure)
 
 On Ubuntu / Debian:
@@ -66,13 +66,6 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel
 ```
 
-Useful options:
-
-| Option | Default | Meaning |
-|---|---|---|
-| `PF_BUILD_GUI` | `ON` | Build the Qt application |
-| `PF_BUILD_TESTS` | `ON` | Build the unit tests |
-| `PF_SANITIZE` | `OFF` | Enable AddressSanitizer and UBSan |
 
 ## Run
 
@@ -97,13 +90,6 @@ ctest --test-dir build --output-on-failure
 The tests cover the pipeline (add, remove, reorder, clone), parameter clamping, the filter factory, and filter correctness (for example, `BrightnessFilter` is compared against OpenCV's `convertTo`).
 They run automatically on every push through GitHub Actions (Debug and Release builds).
 
-## Adding a new filter
-
-1. Create a class that inherits from `IFilter` in `core/` and implement `apply`, `name`, `typeId` and `clone`.
-2. Register its id in `FilterFactory` (`create` and `availableTypeIds`).
-3. Add the `.cpp` file to `core/CMakeLists.txt`.
-
-The GUI menu and sliders pick it up automatically.
 
 
 ## License
